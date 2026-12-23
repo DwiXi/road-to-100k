@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;unsafe-inline&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data: blob:; font-src &#39;self&#39; data:; connect-src &#39;self&#39; data: blob:; worker-src &#39;self&#39;; manifest-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;">
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#080D14" />
+    <meta name="description" content="Hra ze skutečného života. Collector's Edition, sezona 2027." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ROAD TO 100K" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <title>LUDVA'S ROAD TO 100K</title>
+    <style>html,body{background:#080d14;margin:0}#boot-fallback{z-index:9999;color:#c9d3de;background:#080d14;padding:24px;font:15px/1.5 system-ui,-apple-system,sans-serif;display:none;position:fixed;inset:0;overflow:auto}#boot-fallback .box{background:#0e1520;border:1px solid #e8b95e;max-width:440px;margin:10vh auto;padding:24px}#boot-fallback h1{color:#fff;margin:6px 0 10px;font-size:22px}#boot-fallback button{cursor:pointer;border:0;width:100%;margin-top:10px;padding:12px;font-size:15px;font-weight:700;display:block}#boot-fallback small{color:#7d8a9c;margin-top:12px;font-size:11px;display:block}</style>
+    <script type="module" crossorigin src="./assets/index-vg0WyngB.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-C-vQPzUp.css">
+  <link rel="manifest" href="./manifest.webmanifest"></head>
+  <body>
+    <div id="root"></div>
+    <!-- Záložní obrazovka: zobrazí se, pokud se hlavní skript nenačte nebo nespustí (síť, cache, starý prohlížeč, špatný MIME typ na hostingu). -->
+    <div id="boot-fallback" role="alert">
+      <div class="box">
+        <div style="color:#E8B95E;font-size:12px;letter-spacing:3px">LOADING ERROR</div>
+        <h1>Hru se nepodařilo spustit</h1>
+        <p>Tvoje data jsou uložená v tomhle zařízení a nic se neztratilo. Zkus stránku načíst znovu. Pokud to nepomůže, klepni na „Opravit načtení“ – smaže se jen uložená kopie aplikace (cache), ne tvoje data.</p>
+        <button style="background:#63E6A3;color:#080D14" onclick="location.reload()">Načíst znovu</button>
+        <button style="background:#1B2433;color:#fff" onclick="window.__r100kRepair()">Opravit načtení</button>
+        <small id="boot-reason">Pokud používáš iPhone, aktualizuj iOS (doporučeno 16.4 nebo novější).</small>
+      </div>
+    </div>
+    <noscript><div style="color:#fff;padding:24px;font-family:sans-serif">Tahle hra potřebuje zapnutý JavaScript.</div></noscript>
+    <script>
+      (function () {
+        var shown = false;
+        function show(reason) {
+          if (shown || window.__R100K_BOOTED) return;
+          shown = true;
+          var el = document.getElementById('boot-fallback');
+          if (el) el.style.display = 'block';
+          var r = document.getElementById('boot-reason');
+          if (r && reason) r.textContent = 'Důvod: ' + reason + '. ' + r.textContent;
+        }
+        window.__r100kRepair = function () {
+          var jobs = [];
+          try {
+            if ('serviceWorker' in navigator) jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (x) { return x.unregister(); })); }));
+            if (window.caches) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));
+          } catch (e) { /* ignore */ }
+          Promise.all(jobs).catch(function () {}).then(function () { location.reload(); });
+        };
+        // Chyba načtení skriptu/stylu (404, špatný MIME typ, offline bez cache).
+        window.addEventListener('error', function (e) {
+          var t = e && e.target;
+          if (t && (t.tagName === 'SCRIPT' || (t.tagName === 'LINK' && /stylesheet|modulepreload/.test(t.rel)))) show('soubor aplikace se nenačetl');
+        }, true);
+        // Prohlížeč nepodporuje moduly ES (velmi starý systém).
+        var s = document.createElement('script');
+        if (!('noModule' in s)) show('příliš starý prohlížeč');
+        // Pojistka: aplikace se nespustila do 12 s.
+        setTimeout(function () { if (!window.__R100K_BOOTED) show('aplikace se nespustila včas'); }, 12000);
+      })();
+    </script>
+  </body>
+</html>
